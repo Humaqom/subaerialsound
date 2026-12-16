@@ -1799,7 +1799,8 @@ display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(134px,16cqw,195
 #ctGallery header {align-items:center;overflow:hidden;row-gap:12px;flex:none;padding:16px var(--inset);border-bottom:1px solid var(--ui-b1)}
 #ctGallery .ctCollectionLabel {grid-column:1/-4;display:flex;align-items:center;gap:3px 12px;flex-wrap:wrap}
 #ctGallery .ctSortBox {grid-column:-4/-3;container:sortbox / inline-size;min-width:0}
-#ctGallery .ctFind {grid-column:-3/-1}
+#ctGallery .ctFind {grid-column:-3/-1;display:flex;align-items:center;gap:8px;min-width:0}
+#ctGallery #btnCtPop {width:var(--ct-control);height:var(--ct-control);outline-offset:-2px}
 @container (min-width:1100px){#ctGallery header,#ctGrid {--inset:24px;--ct-gap:24px}}
 @container (max-width:900px){#ctGallery header,#ctGrid {--inset:16px;--ct-gap:16px}}
 @container (max-width:638px){
@@ -1871,8 +1872,8 @@ display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(134px,16cqw,195
 #ctGallery .ctArt img,#ctGallery .ctPrint {border-radius:inherit}
 #ctSaved :is(img,i) {border-radius:3px}
 #ctEditor #ctCover {border-radius:6px}
-#ctGallery .ctFind {display:flex;align-items:center;gap:8px;min-width:0;height:var(--ct-control);box-sizing:border-box;background:var(--ui-s2);border:1px solid var(--ui-b2);padding:0 0 0 8px;color:var(--ui-t2)}
-#ctGallery .ctFind:focus-within {border-color:var(--ui-acc-b)}
+#ctGallery .ctSearchField {display:flex;flex:1;align-items:center;gap:8px;min-width:0;height:var(--ct-control);box-sizing:border-box;background:var(--ui-s2);border:1px solid var(--ui-b2);padding:0 0 0 8px;color:var(--ui-t2)}
+#ctGallery .ctSearchField:focus-within {border-color:var(--ui-acc-b)}
 #ctGallery .ctFind svg {width:15px;height:15px;flex:none}
 #ctFind {flex:1;min-width:0;height:100%;color:var(--ui-t0);background:none;border:0;outline:none;padding:0;font:400 13px Archivo,Arial,sans-serif}
 #ctFind::placeholder{color:var(--ui-t2)}
@@ -2499,7 +2500,6 @@ overflow:hidden;background:#151515;cursor:grab;touch-action:none;user-select:non
   <header>
     <div class="ctCollectionLabel">
       <h2><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>Collection</h2>
-      <button type="button" id="btnCtPop" class="ctWindow" title="Open Collection in its own window" aria-label="Open Collection in its own window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 8 8M11.5 9.5v4h-9v-9h4"/></svg></button>
       <span id="ctGalleryCount" aria-live="polite"></span>
     </div>
     <div class="ctSortBox">
@@ -2523,9 +2523,12 @@ overflow:hidden;background:#151515;cursor:grab;touch-action:none;user-select:non
       <button id="ctDirection" aria-label="Sort direction" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 16V4M1.5 7.5 5 4l3.5 3.5M10 5h3m-3 5h5m-5 5h8"/></svg><span hidden>Go</span></button>
     </div>
     <div class="ctFind">
+      <div class="ctSearchField">
       <label for="ctFind"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5.5 5.5"/></svg></label>
       <input type="search" id="ctFind" autocomplete="off" placeholder="Artist, album, year or song" aria-label="Search Collection by artist, album, year or song">
       <button id="ctExit" title="Back to library" aria-label="Back to library"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 3 14 14M3 17 17 3"/></svg></button>
+      </div>
+      <button type="button" id="btnCtPop" class="ctWindow" title="Open Collection in its own window" aria-label="Open Collection in its own window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 8 8M11.5 9.5v4h-9v-9h4"/></svg></button>
     </div>
   </header>
 
