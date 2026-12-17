@@ -2201,13 +2201,13 @@ pointer-events:none;stroke:none;fill:none;overflow:visible;
 --contact:0;--glint:.17;--corner-light:.21
 }
 #ctEditor.ctListening .ctCaseSlot {max-height:87.7%}
-#ctEditor.ctListening #ctCaseLight {display:block;opacity:.67}
+#ctEditor.ctListening #ctCaseLight {display:block;opacity:var(--ct-light-opacity,.67)}
 #ctEditor.ctOpening #ctCaseLight {opacity:0}
 @media (prefers-reduced-motion:no-preference) {
 #ctEditor.ctListening:not(.ctOpening) #ctCaseLight {transition:opacity .16s ease-out}
 }
 :root[data-ui="light"] #ctEditor #ctCaseLight {
---contact:.41;--glint:.8;--corner-light:.84
+--ct-light-opacity:.96;--contact:.22;--glint:1;--corner-light:.95
 }
 .ctShell:not(#ctCropCase) .ctInsert::after {
 content:"";position:absolute;inset:0;pointer-events:none;
