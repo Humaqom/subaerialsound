@@ -2004,7 +2004,7 @@ filter:drop-shadow(0 0 2px var(--ui-pl-g));
 #ctEditor.ctListening :is(.ctFooter,#ctRemoveImg,#ctImageBtn,#ctTarget,.ctGrip,.ctX,.ctHead span:first-child,.ctHead span:last-child){display:none!important}
 #ctEditor.ctListening .ctCols {grid-template-columns:32px minmax(0,1.2fr) minmax(0,1fr) 48px;cursor:default;padding-left:14px}
 #ctEditor.ctListening .ctRow {cursor:pointer}
-#ctEditor.ctListening #ctCover {display:flex;cursor:default;opacity:1}
+#ctEditor.ctListening #ctCover {display:flex;cursor:default;opacity:1;z-index:1}
 
 #ctEditor.ctListening #ctRows {flex:1}
 #ctEditor.ctListening #ctMusic {background:transparent}
@@ -2196,8 +2196,9 @@ background:linear-gradient(90deg,transparent,#e1f1ff55 3%,#f6fbffab 19%,#fff8 43
 }
 #ctEditor #ctCaseLight {
 display:none;position:absolute;top:calc(100% - 1px);left:-11.31%;width:118.1%;height:13.95%;
-pointer-events:none;stroke:none;fill:none;overflow:hidden;
---contact:.95;--glint:.17
+pointer-events:none;stroke:none;fill:none;overflow:visible;
+
+--contact:0;--glint:.17;--corner-light:.21
 }
 #ctEditor.ctListening .ctCaseSlot {max-height:87.7%}
 #ctEditor.ctListening #ctCaseLight {display:block;opacity:.67}
@@ -2206,7 +2207,7 @@ pointer-events:none;stroke:none;fill:none;overflow:hidden;
 #ctEditor.ctListening:not(.ctOpening) #ctCaseLight {transition:opacity .16s ease-out}
 }
 :root[data-ui="light"] #ctEditor #ctCaseLight {
---contact:.41;--glint:.8
+--contact:.41;--glint:.8;--corner-light:.84
 }
 .ctShell:not(#ctCropCase) .ctInsert::after {
 content:"";position:absolute;inset:0;pointer-events:none;
@@ -3223,7 +3224,7 @@ box-sizing:border-box; content-visibility:visible;
       <svg id="ctCaseLight" viewBox="140 10 1044 192" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
           <!-- The base of the case spans x=240..1124. The shadow falls towards the left. -->
-          <linearGradient id="ctGround" x2="0" y2="1">
+          <linearGradient id="ctGround" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="167">
             <stop stop-color="#161615" stop-opacity=".68"/>
             <stop offset=".15" stop-color="#161615" stop-opacity=".62"/>
             <stop offset=".42" stop-color="#161615" stop-opacity=".45"/>
@@ -3241,21 +3242,16 @@ box-sizing:border-box; content-visibility:visible;
           </linearGradient>
           <linearGradient id="ctCornerFade" x2="0" y2="1">
             <stop stop-color="white" stop-opacity="0"/>
-            <stop offset=".09" stop-color="white" stop-opacity=".56"/>
-            <stop offset=".29" stop-color="white"/>
+            <stop offset=".1" stop-color="white" stop-opacity=".07"/>
+            <stop offset=".21" stop-color="white" stop-opacity=".37"/>
+            <stop offset=".315" stop-color="white" stop-opacity=".81"/>
+            <stop offset=".43" stop-color="white"/>
           </linearGradient>
-          <linearGradient id="ctFootprint">
-            <stop stop-color="white" stop-opacity="0"/>
-            <stop offset=".043" stop-color="white"/>
-            <stop offset=".976" stop-color="white"/>
-            <stop offset="1" stop-color="white" stop-opacity="0"/>
-          </linearGradient>
-          <mask id="ctFloorMask" maskUnits="userSpaceOnUse" x="140" y="10" width="1044" height="192">
-            <path fill="url(#ctFloorEdges)" transform="skewX(-17)" d="M180 10H1168V192H180Z"/>
+          <mask id="ctFloorMask" maskUnits="userSpaceOnUse" x="140" y="-80" width="1044" height="282">
+            <path fill="url(#ctFloorEdges)" transform="skewX(-13)" d="M176 -80H1164V192H176Z"/>
           </mask>
-          <mask id="ctCornerMask" maskUnits="userSpaceOnUse" x="140" y="10" width="1044" height="192">
-            <rect x="140" y="10" width="1044" height="192" fill="url(#ctCornerFade)"/>
-            <rect x="195" y="10" width="950" height="190" fill="url(#ctFootprint)"/>
+          <mask id="ctCornerMask" maskUnits="userSpaceOnUse" x="140" y="-80" width="1044" height="282">
+            <rect x="140" y="-80" width="1044" height="282" fill="url(#ctCornerFade)"/>
           </mask>
           <radialGradient id="ctShade">
             <stop stop-color="#07090c"/>
@@ -3272,13 +3268,41 @@ box-sizing:border-box; content-visibility:visible;
             <stop offset=".42" stop-color="#19191f" stop-opacity=".5"/>
             <stop offset="1" stop-color="#232427" stop-opacity="0"/>
           </linearGradient>
+          <linearGradient id="ctEdgeReflection">
+            <stop stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".09" stop-color="#fffefb" stop-opacity=".85"/>
+            <stop offset=".23" stop-color="#fff"/>
+            <stop offset=".55" stop-color="#fffefb" stop-opacity=".72"/>
+            <stop offset=".85" stop-color="#fff" stop-opacity=".36"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="ctEdgeSoftness" x="-4%" y="-120%" width="108%" height="340%" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="5 3.8"/>
+          </filter>
+          <linearGradient id="ctCornerRay" x2="0" y2="1">
+            <stop stop-color="#fff" stop-opacity=".9"/>
+            <stop offset=".32" stop-color="#fffdf8" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="ctLeftFeather" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+          <filter id="ctRaySoftness" x="-35%" y="-30%" width="170%" height="160%" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="2.1"/>
+          </filter>
+          <g id="ctCornerFan" filter="url(#ctRaySoftness)">
+            <ellipse fill="url(#ctRefraction)" cx="0" cy="5" rx="18" ry="12" opacity=".8"/>
+            <path fill="url(#ctCornerRay)" d="M-5 0H4L13 56L-4 47ZM3 1L41 31L26 33Z"/>
+            <path fill="#f46a56" opacity=".23" d="M-4 7L-1 35L-8 43Z"/>
+            <path fill="#50ca81" opacity=".25" d="M4 5L19 43L10 34Z"/>
+          </g>
         </defs>
         <g opacity="var(--contact)" mask="url(#ctCornerMask)">
           <g mask="url(#ctFloorMask)">
-            <rect fill="url(#ctGround)" x="140" y="10" width="1044" height="157"/>
+            <rect fill="url(#ctGround)" x="140" y="-80" width="1044" height="247"/>
             <g fill="url(#ctShade)">
               <ellipse cx="288" cy="93" rx="211" ry="64" opacity=".38"/>
-              <ellipse cx="247" cy="32" rx="44" ry="67" transform="rotate(22 247 32)" opacity=".37"/>
+              <path d="M248 14L210 88L311 76Z" fill="#121310" filter="url(#ctLeftFeather)" opacity=".2"/>
               <ellipse cx="439" cy="54" rx="67" ry="73" opacity=".23"/>
               <ellipse cx="571" cy="27" rx="28" ry="41" transform="rotate(21 571 27)" opacity=".51"/>
               <ellipse cx="866" cy="95" rx="172" ry="52" opacity=".13"/>
@@ -3289,11 +3313,16 @@ box-sizing:border-box; content-visibility:visible;
           <path fill="url(#ctFoot)" opacity=".89" d="M240 10H1124L1115 19Q857 21 623 20T249 24Z"/>
         </g>
         <g fill="url(#ctRefraction)" opacity="var(--glint)">
-          <ellipse cx="291" cy="40" rx="64" ry="39" transform="rotate(26 291 40)" opacity=".56"/>
+          <path d="M252 24L348 29L310 72Z" fill="#fffdf7" filter="url(#ctLeftFeather)" opacity=".35"/>
           <ellipse cx="464" cy="17" rx="18" ry="6"/>
           <ellipse cx="511" cy="60" rx="41" ry="46" opacity=".15"/>
           <ellipse cx="546" cy="18" rx="41" ry="5" opacity=".51"/>
           <ellipse cx="1003" cy="36" rx="39" ry="42" opacity=".27"/>
+          <path fill="url(#ctEdgeReflection)" filter="url(#ctEdgeSoftness)" transform="translate(0 -10.5)" d="M225 31L1125 27L1125 32L225 39Z"/>
+        </g>
+        <g opacity="var(--corner-light)">
+          <use href="#ctCornerFan" transform="translate(251 12) scale(-.84 .85)" opacity=".82"/>
+          <use href="#ctCornerFan" transform="translate(1113 12)"/>
         </g>
       </svg>
       <button id="ctRemoveImg" title="Remove cover" aria-label="Remove cover" hidden>×</button>
