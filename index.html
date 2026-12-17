@@ -2195,19 +2195,18 @@ content:"";position:absolute;inset:auto 1% 0;height:.55%;pointer-events:none;z-i
 background:linear-gradient(90deg,transparent,#e1f1ff55 3%,#f6fbffab 19%,#fff8 43%,#eef6ff42 81%,#f8fcff70 95%,transparent)
 }
 #ctEditor #ctCaseLight {
-display:none;position:absolute;top:calc(100% - 1px);left:-10%;width:120%;height:10.5%;
+display:none;position:absolute;top:calc(100% - 1px);left:-11.31%;width:118.1%;height:13.95%;
 pointer-events:none;stroke:none;fill:none;overflow:hidden;
-mask-image:linear-gradient(to bottom,#000 22%,#000e 45%,#0007 68%,#0002 85%,transparent 98%);
---contact:.9;--glint:.25
+--contact:.95;--glint:.17
 }
-#ctEditor.ctListening .ctCaseSlot {max-height:90.4%}
+#ctEditor.ctListening .ctCaseSlot {max-height:87.7%}
 #ctEditor.ctListening #ctCaseLight {display:block;opacity:.67}
 #ctEditor.ctOpening #ctCaseLight {opacity:0}
 @media (prefers-reduced-motion:no-preference) {
 #ctEditor.ctListening:not(.ctOpening) #ctCaseLight {transition:opacity .16s ease-out}
 }
 :root[data-ui="light"] #ctEditor #ctCaseLight {
---contact:.3;--glint:.94
+--contact:.41;--glint:.8
 }
 .ctShell:not(#ctCropCase) .ctInsert::after {
 content:"";position:absolute;inset:0;pointer-events:none;
@@ -3221,36 +3220,80 @@ box-sizing:border-box; content-visibility:visible;
         </span>
         <span id="ctReframe" hidden><svg viewBox="0 0 20 20"><path d="M5 2v13h13M2 5h13v13"/></svg>Crop</span>
       </button>
-      <svg id="ctCaseLight" viewBox="-20 0 480 66" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <svg id="ctCaseLight" viewBox="140 10 1044 192" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
-          <filter id="ctFloorBlur" x="-12%" y="-100%" width="124%" height="300%" color-interpolation-filters="sRGB">
-            <feGaussianBlur stdDeviation="10 7"/>
-          </filter>
-          <filter id="ctEdgeBlur" x="-10%" y="-150%" width="120%" height="400%" color-interpolation-filters="sRGB">
-            <feGaussianBlur stdDeviation="3 1.6"/>
-          </filter>
+          <!-- The base of the case spans x=240..1124. The shadow falls towards the left. -->
           <linearGradient id="ctGround" x2="0" y2="1">
-            <stop stop-color="#010305"/>
-            <stop offset=".34" stop-color="#010305" stop-opacity=".73"/>
-            <stop offset="1" stop-color="#010305" stop-opacity="0"/>
+            <stop stop-color="#161615" stop-opacity=".68"/>
+            <stop offset=".15" stop-color="#161615" stop-opacity=".62"/>
+            <stop offset=".42" stop-color="#161615" stop-opacity=".45"/>
+            <stop offset=".58" stop-color="#161615" stop-opacity=".36"/>
+            <stop offset=".77" stop-color="#161615" stop-opacity=".15"/>
+            <stop offset="1" stop-color="#161615" stop-opacity="0"/>
           </linearGradient>
-          <linearGradient id="ctRimLight">
-            <stop stop-color="#e6f4ff" stop-opacity="0"/>
-            <stop offset=".06" stop-color="#dbeaf2" stop-opacity=".58"/>
-            <stop offset=".18" stop-color="#f8fcff" stop-opacity=".95"/>
-            <stop offset=".42" stop-color="#fafafa" stop-opacity=".66"/>
-            <stop offset=".78" stop-color="#eff6f8" stop-opacity=".25"/>
-            <stop offset="1" stop-color="#eff6f8" stop-opacity="0"/>
+          <linearGradient id="ctFloorEdges">
+            <stop stop-color="white" stop-opacity="0"/>
+            <stop offset=".045" stop-color="white" stop-opacity=".19"/>
+            <stop offset=".105" stop-color="white"/>
+            <stop offset=".94" stop-color="white"/>
+            <stop offset=".977" stop-color="white" stop-opacity=".45"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="ctCornerFade" x2="0" y2="1">
+            <stop stop-color="white" stop-opacity="0"/>
+            <stop offset=".09" stop-color="white" stop-opacity=".56"/>
+            <stop offset=".29" stop-color="white"/>
+          </linearGradient>
+          <linearGradient id="ctFootprint">
+            <stop stop-color="white" stop-opacity="0"/>
+            <stop offset=".043" stop-color="white"/>
+            <stop offset=".976" stop-color="white"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="ctFloorMask" maskUnits="userSpaceOnUse" x="140" y="10" width="1044" height="192">
+            <path fill="url(#ctFloorEdges)" transform="skewX(-17)" d="M180 10H1168V192H180Z"/>
+          </mask>
+          <mask id="ctCornerMask" maskUnits="userSpaceOnUse" x="140" y="10" width="1044" height="192">
+            <rect x="140" y="10" width="1044" height="192" fill="url(#ctCornerFade)"/>
+            <rect x="195" y="10" width="950" height="190" fill="url(#ctFootprint)"/>
+          </mask>
+          <radialGradient id="ctShade">
+            <stop stop-color="#07090c"/>
+            <stop offset=".55" stop-color="#0f1011" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#171817" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ctRefraction">
+            <stop stop-color="#fffdf7"/>
+            <stop offset=".58" stop-color="#fffdf9" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#f8fafc" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ctFoot" x2="0" y2="1">
+            <stop stop-color="#15141a"/>
+            <stop offset=".42" stop-color="#19191f" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#232427" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <g opacity="var(--contact)">
-          <path filter="url(#ctFloorBlur)" fill="url(#ctGround)" d="M29 2H410L378 30Q175 39 -16 61Z"/>
-          <path filter="url(#ctEdgeBlur)" fill="#020304" d="M22 0H418L411 5L15 10Z"/>
+        <g opacity="var(--contact)" mask="url(#ctCornerMask)">
+          <g mask="url(#ctFloorMask)">
+            <rect fill="url(#ctGround)" x="140" y="10" width="1044" height="157"/>
+            <g fill="url(#ctShade)">
+              <ellipse cx="288" cy="93" rx="211" ry="64" opacity=".38"/>
+              <ellipse cx="247" cy="32" rx="44" ry="67" transform="rotate(22 247 32)" opacity=".37"/>
+              <ellipse cx="439" cy="54" rx="67" ry="73" opacity=".23"/>
+              <ellipse cx="571" cy="27" rx="28" ry="41" transform="rotate(21 571 27)" opacity=".51"/>
+              <ellipse cx="866" cy="95" rx="172" ry="52" opacity=".13"/>
+              <ellipse cx="976" cy="23" rx="26" ry="57" transform="rotate(23 976 23)" opacity=".39"/>
+              <ellipse cx="1096" cy="20" rx="56" ry="71" transform="rotate(21 1096 20)" opacity=".79"/>
+            </g>
+          </g>
+          <path fill="url(#ctFoot)" opacity=".89" d="M240 10H1124L1115 19Q857 21 623 20T249 24Z"/>
         </g>
-        <g opacity="var(--glint)" fill="url(#ctRimLight)">
-          <path filter="url(#ctFloorBlur)" opacity=".32" d="M21 11L399 7L383 15L1 30Z"/>
-          <path filter="url(#ctEdgeBlur)" d="M19 11L404 7L395 9L14 16Z"/>
-          <path opacity=".6" d="M26 13L367 8L341 9.5L24 14Z"/>
+        <g fill="url(#ctRefraction)" opacity="var(--glint)">
+          <ellipse cx="291" cy="40" rx="64" ry="39" transform="rotate(26 291 40)" opacity=".56"/>
+          <ellipse cx="464" cy="17" rx="18" ry="6"/>
+          <ellipse cx="511" cy="60" rx="41" ry="46" opacity=".15"/>
+          <ellipse cx="546" cy="18" rx="41" ry="5" opacity=".51"/>
+          <ellipse cx="1003" cy="36" rx="39" ry="42" opacity=".27"/>
         </g>
       </svg>
       <button id="ctRemoveImg" title="Remove cover" aria-label="Remove cover" hidden>×</button>
