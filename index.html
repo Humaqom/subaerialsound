@@ -2461,10 +2461,6 @@ border-radius:4px;
 #ctEditor.ctListening::before {
 content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit
 }
-@media (prefers-reduced-motion:no-preference) {
-#ctEditor.ctListening.ctOpening::before {animation:ctSoloSurface .5s ease both}
-}
-@keyframes ctSoloSurface {from{opacity:0}to{opacity:1}}
 #ctEditor.ctListening header {
 margin-inline:var(--ct-gutter) 3.3cqw;height:var(--ct-top);
 --ct-pad:clamp(6px,1.05cqw,16px);gap:var(--ct-pad)
@@ -2509,14 +2505,21 @@ padding-block:1em .65em;line-height:1
 #ctEditor.ctListening .ctBreak:first-child {padding-top:0}
 #ctEditor.ctListening .ctBreak>* {text-box:trim-both cap alphabetic}
 #ctEditor.ctListening .ctBreak b {font-weight:600;letter-spacing:.065em}
-#ctEditor.ctListening .ctRow {font-size:clamp(13px,1.51cqw,20px);min-height:clamp(29px,3cqw,40px)}
-#ctEditor.ctListening .ctRow .ctTitle {
-font-size:clamp(14px,1.65cqw,22px);line-height:1.25;padding-block:4px
+#ctEditor.ctListening .ctRow {
+--ct-title-size:clamp(14px,1.65cqw,22px);--ct-title-pad:4px;
+align-content:center;font-size:clamp(13px,1.51cqw,20px);min-height:clamp(29px,3cqw,40px)
 }
-#ctEditor.ctListening .ctRow>span:nth-child(2) {color:var(--ui-t2);font-size:.94em}
+#ctEditor.ctListening .ctRow .ctTitle {
+font-size:var(--ct-title-size);line-height:1.25;padding-block:var(--ct-title-pad)
+}
 #ctEditor.ctListening .ctRow .ctUnder {font-size:.85em;line-height:1.2}
-#ctEditor.ctListening[data-artist-mode="below"] .ctRow:has(.ctUnder) .ctTitle {padding-block:6px}
-#ctEditor.ctListening[data-artist-mode="below"] .ctRow:has(.ctUnder)>span {margin-top:6px;line-height:1.32}
+#ctEditor.ctListening[data-artist-mode="below"] .ctRow:has(.ctUnder) {--ct-title-pad:6px}
+#ctEditor.ctListening[data-artist-mode="below"] .ctRow:has(.ctUnder)>.ctDuration {margin-top:var(--ct-title-pad);line-height:1.32}
+
+#ctEditor.ctListening .ctRow>span:nth-child(2) {
+align-self:start;margin-top:var(--ct-title-pad);line-height:calc(1.25 * var(--ct-title-size));
+color:var(--ui-t2);font-size:.94em
+}
 #ctEditor.ctListening :is(#ctMsg,#ctRelink){margin:4px var(--ct-gutter) 10px}
 @container (min-width:960px) {
 #ctEditor.ctListening .ctCols {grid-template-columns:calc(4.35cqw - 7px) minmax(0,1fr) 60px}
