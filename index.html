@@ -2076,7 +2076,7 @@ display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(134px,16cqw,195
 .ctArt img {width:100%;height:100%;display:block;object-fit:cover}
 .ctArt::after {content:"";position:absolute;inset:0;border:1px solid #fff1;pointer-events:none}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-#ctGallery .ctArt {transform-origin:50% 72%;transition:transform .69s ease-in-out}
+#ctGallery .ctArt {transform-origin:50% 72%;transition:transform 345ms ease-in-out}
 #ctGrid:not(:has(.ctMovingCase)) .ctTile:hover:not(:has(.ctRating:hover)) .ctArt {transform:scale(1.02)}
 }
 .ctTileName {font-weight:500;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
@@ -2450,8 +2450,16 @@ padding:0;gap:0;background:var(--ui-in);color:var(--ui-t0);border:0;--ui-hov:#ff
 --ct-shadow1:.735;--ct-shadow2:.54;--ct-ray:.576;
 --ct-ink1:#1b1c21;--ct-ink2:#15161b
 }
+#ctGallery,#ctEditor.ctListening {
+border-radius:4px;
+--ct-recess:inset 0 2px 7px #0006,inset 0 0 18px #0003;
+}
+:root[data-ui="light"] :is(#ctGallery,#ctEditor.ctListening) {
+--ct-recess:inset 0 2px 7px #241c141c,inset 0 0 18px #241c140d;
+}
+#ctGallery,#ctEditor.ctListening::before {box-shadow:var(--ct-recess)}
 #ctEditor.ctListening::before {
-content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--ct-bg)
+content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--ct-bg);border-radius:inherit
 }
 @media (prefers-reduced-motion:no-preference) {
 #ctEditor.ctListening.ctOpening::before {animation:ctSoloSurface .5s ease both}
