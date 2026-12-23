@@ -2784,11 +2784,11 @@ border-radius:5px;background:var(--studio-track);border-color:color-mix(in srgb,
 --rail-bottom:14px;
 }
 :root[data-ui="light"] {
---panel-bg:#f4f3f0;
+--panel-bg:#efede9;
 --panel-line:#dfdcd5;
 --panel-divider:#d5d0c6;
 --panel-selected:#e8dfcb;
---panel-hover:#edeae4;
+--panel-hover:#e8e5de;
 --panel-muted:#64656c;
 }
 .undertog .uitog .sw {border-radius:3px;width:30px}
@@ -2847,9 +2847,6 @@ color:var(--ui-t2);font-size:11.5px;font-weight:600;letter-spacing:0;text-transf
 #ctShelf #ctSaved {flex:1 1 auto}
 #ctShelf #ctSaved button,#ctShelf #ctSaved button:first-child {border:0;gap:10px;margin:0;padding:7px 12px}
 #ctShelf #ctSaved button+button::before {left:53px}
-#ctShelf #ctSaved button[aria-pressed=true]:not(:hover)::after {
-opacity:1;content:"✓";background:none;width:12px;height:auto;font-size:15px;font-weight:600
-}
 #ctShelf #ctNew {
 margin:0;min-height:var(--ui-button-height);background:none;color:var(--ui-t0);
 border:0;border-top:1px solid var(--panel-divider);font-weight:500
@@ -2862,13 +2859,13 @@ margin-block:calc(var(--rail-top) + var(--ui-button-height)) var(--rail-bottom)
 #ctEditor.ctListening #ctRows .ctRow>:is(span:nth-child(2),.ctDuration),
 #ctEditor.ctListening .ctBreak span {color:var(--panel-muted);font-variant-numeric:tabular-nums}
 
-#lmain {--track-accent:var(--ui-acc)}
-:root[data-ui="light"] #lmain {--track-accent:#715b2e}
-#lmain #queue .qrow.cur {--ui-dur:var(--track-accent)}
+#lmain {--track-accent:var(--ui-acc);--track-current:var(--panel-selected)}
+:root[data-ui="light"] #lmain {--track-accent:#695327;--track-current:#e5d9bf}
 :root:not([data-ui="light"]) #lmain #queue {--ui-t1:#d7d9da;--ui-t4:var(--panel-muted);--ui-t5:#969b9e}
 #lmain #queue {scrollbar-width:thin;scrollbar-color:var(--panel-divider) transparent}
 #lmain #queue .qrow:not(.dragging) {background:none;border-left-color:transparent}
-#lmain #queue .qrow:not(.dragging):is(:hover,:focus-within,.menu) {background:var(--panel-hover)}
+#lmain #queue .qrow:not(.dragging,.cur):is(:hover,:focus-within,.menu) {background:var(--panel-hover)}
+#lmain #queue .qrow.cur {--ui-dur:var(--track-accent);background:var(--track-current)}
 #lmain .qrow.cur :is(.qname .t,.grip .n,.pp) {color:var(--track-accent);text-shadow:none}
 #lmain .qrow.cur .qname .t {font-weight:600}
 #lmain .qrow :is(.grip .n,.dur) {font-variant-numeric:tabular-nums}
