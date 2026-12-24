@@ -3025,23 +3025,29 @@ body.popct .popwrap:has(#ctGallery:not([hidden]),#ctEditor.ctListening:not([hidd
 body.popct #ctGallery{
 grid-area:1/1/2/-1;border-radius:0;background:var(--panel-bg);
 --rule:1px solid color-mix(in srgb,var(--ui-t0) 12%,transparent);
---bar:clamp(54px,6.6vh,145px);
---label:clamp(13px,1.35vh,27px);
+justify-content:center;
+--bar:clamp(52px,6.6vh,72px);
+--label:14.5px;
 --tile:clamp(146px,7.35vw,304px);
 }
 body.popct #ctGallery header{
 margin:0 2.6vw;padding:0;min-height:var(--bar);border-bottom:var(--rule);
-gap:clamp(10px,1vw,36px)
+gap:clamp(10px,1vw,19px)
 }
 body.popct #ctGallery .ctCollectionLabel{max-width:none;flex:none}
 body.popct #ctGallery h2{color:var(--ui-t0);font-size:var(--label);font-weight:600;gap:.8em}
 body.popct #ctGallery h2 svg{width:1.15em;height:1.15em}
 body.popct #ctGallery #ctGalleryCount{margin:0 auto 0 0;font-size:calc(var(--label)*.84);letter-spacing:0}
 body.popct #ctGallery #ctGrid{
-flex:1 1 0;display:flex;flex-flow:row wrap;align-items:flex-start;
+
+--row-space:clamp(40px,3.3vh,76px);
+--clearance:clamp(32px,3vh,60px);
+--tile-height:calc(var(--tile) / var(--ct-case-ratio) + 56px + 3 * var(--ui-gap-sm));
+box-sizing:border-box;max-height:calc(2 * (var(--tile-height) + var(--clearance)) + var(--row-space));
+flex:0 1 auto;display:flex;flex-flow:row wrap;align-items:flex-start;
 align-content:safe center;justify-content:center;scrollbar-gutter:stable both-edges;
-margin:0;padding:clamp(18px,2.4vh,54px) 3vw;
-column-gap:clamp(22px,1.65vw,66px);row-gap:clamp(30px,3.3vh,76px)
+margin:0;padding:var(--clearance) 3vw;
+column-gap:clamp(22px,1.65vw,66px);row-gap:var(--row-space)
 }
 body.popct #ctGallery #ctGrid .ctTile{flex:0 0 var(--tile);min-width:0}
 body.popct #ctGallery #ctCatalogFooter{
@@ -3058,9 +3064,6 @@ body.popct #ctCatalogFooter button:hover{color:var(--ui-acc)}
 body.popct #ctCatalogBack{position:absolute;right:0}
 body.popct #ctGallery:has(#ctEmpty:not([hidden]) #ctCreateFirst:not([hidden])) #ctCatalogAdd{visibility:hidden}
 body.popct #ctGallery:is(.ctGathering,.ctDeparting) #ctCatalogFooter{visibility:hidden}
-@media(min-width:2100px){
-body.popct #ctGallery .ctSortBox,body.popct #ctGallery .ctFind{zoom:1.25}
-}
 
 </style>
 </head>
