@@ -369,12 +369,14 @@ flex-direction: column;
 gap: 16px;
 }
 
+.deck, .undertog {
+container-type: inline-size;
+--u: calc(100cqw / 1982);
+}
 .deck {
 position: relative;
 width: 100%;
 aspect-ratio: 1982 / 560;
-container-type: inline-size;
---u: calc(100cqw / 1982);
 
 --fascia-1: #b6b2a4;  --fascia-2: #aaa697;
 --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='400'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0004 1.6' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.99 0 0 0 0 0.95 0.42 0 0 0 -0.215'/%3E%3C/filter%3E%3Crect width='1600' height='400' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='400'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0004 1.6' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.28 0 0 0 0 0.19 -0.4 0 0 0 0.185'/%3E%3C/filter%3E%3Crect width='1600' height='400' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(97deg, rgba(255,250,235,0) 6%, rgba(255,250,235,.09) 24%, rgba(255,250,235,0) 42%, rgba(255,250,235,.06) 66%, rgba(255,250,235,0) 84%);
@@ -678,6 +680,8 @@ background: radial-gradient(circle at 40% 35%, #5d5a54, #2f2d29 70%);
 .key .row { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 14); }
 
 .slot {
+width: calc(var(--u) * 46.1);
+height: calc(var(--u) * 21.3);
 background: linear-gradient(180deg, #050504, #1a1815 70%, #24211d);
 border-radius: calc(var(--u) * 1.5);
 box-shadow: inset 0 calc(var(--u) * 3) calc(var(--u) * 4) rgba(0,0,0,.85),
@@ -689,8 +693,8 @@ button.slot:focus { outline: none; }
 button.slot:focus-visible { outline: 1px solid rgba(127, 239, 240, .45); outline-offset: calc(var(--u) * 3); }
 
 .slot .lever { transition: left .18s ease; }
-.slot.p30 .lever { left: calc(var(--u) * 1.6); }
-.slot.pend .lever { left: calc(var(--u) * 14.5); }
+.slot.p30 .lever, .undertog button[aria-pressed=false] .slot .lever { left: calc(var(--u) * 1.6); }
+.slot.pend .lever, .undertog button[aria-pressed=true] .slot .lever { left: calc(var(--u) * 14.5); }
 .lever {
 
 position: absolute; top: calc(var(--u) * 3.4); left: calc(var(--u) * 8.05);
@@ -1445,7 +1449,7 @@ display: flex; flex-direction: column; gap: 2px; transform-origin: top right; }
 .langmenu, #under.reopened:not([hidden]), body:not(.popwin) #eqUnit:not([hidden]),
 #lmain:not([hidden]), #side :is(#ctDrawer,#plContent,#sidePls):not([hidden]) { animation: menuIn .3s ease-out; }
 #plShelf:has(#plContent:not([hidden])) :is(#chipDir span,#tabPl svg) {
-animation:slideControl .3s cubic-bezier(.36,.36,.68,1);
+animation:slideControl .3s cubic-bezier(.18,.56,.42,1);
 }
 #side #ctDrawer { --reveal-radius:var(--panel-radius); }
 
@@ -2874,16 +2878,14 @@ box-shadow:inset 0 0 0 1px #161719,0 0 0 calc(var(--u)*6) var(--bezel),0 0 0 cal
 .undertog :is(#btnUnder,#btnMini,button.uitog) {font-size:12.5px;letter-spacing:.005em;gap:10px;color:var(--ui-t1);font-weight:550}
 
 .undertog .sw.slot {
---u:1px;--hole-lip:#ffffff1a;--ik-a:#343435;--ik-b:#222223;--ik-c:#151516;
+--hole-lip:#ffffff1a;--ik-a:#343435;--ik-b:#222223;--ik-c:#151516;
 --ik-border:#000;--ik-lip:#ffffff29;--kcast-key:#0009;
-position:relative;flex:none;width:46px;height:21px;pointer-events:none
+position:relative;flex:none;pointer-events:none
 }
 :root[data-ui="light"] .undertog .sw.slot {
 --hole-lip:#fff9;--ik-a:#f4efe6;--ik-b:#e9e1d4;--ik-c:#d8cfbf;
 --ik-border:#c1b6a4;--ik-lip:#fffb;--kcast-key:rgba(54,47,37,.32)
 }
-.undertog .sw .lever {left:2px;top:3px;height:15px}
-.undertog button[aria-pressed=true] .sw .lever {left:14px}
 @media (prefers-reduced-motion:reduce) { .undertog .sw .lever {transition:none} }
 .undertog button.uitog[aria-pressed=true] {color:var(--ui-t0)}
 .undertog #btnEqShow {margin-left:28px}
@@ -3536,7 +3538,7 @@ body.popct #ctGallery:is(.ctGathering,.ctDeparting) :is(header,#ctCatalogFooter)
     <div class="bx lg pf vr sm" style="--x:1563.7;--y:465.2;--w:36;--h:9"><span class="tsq" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="bx lg pf vr sm up" style="--x:1601.7;--y:465.2;--w:64;--h:9;justify-content:flex-start">TRACK END</div>
     <div class="bx lg pf vr" style="--x:1489.7;--y:491.2;--w:56;--h:12">Timer</div>
-    <button class="bx slot" id="btnTimer" style="--x:1561.7;--y:487.5;--w:46.1;--h:21.3" aria-label="Timer: sleep timer" aria-pressed="false" title="TIMER: left, the music fades out and stops in 30 minutes; right, it stops at the end of the track; in the middle, off"><span class="lever"></span></button>
+    <button class="bx slot" id="btnTimer" style="--x:1561.7;--y:487.5" aria-label="Timer: sleep timer" aria-pressed="false" title="TIMER: left, the music fades out and stops in 30 minutes; right, it stops at the end of the track; in the middle, off"><span class="lever"></span></button>
 
     <!-- ===== level and calibration ===== -->
     <!-- LEVEL centred over the knob, L-o-R out to the right as on the deck -->
